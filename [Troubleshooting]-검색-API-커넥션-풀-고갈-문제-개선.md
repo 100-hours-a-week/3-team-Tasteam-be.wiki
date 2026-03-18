@@ -1,0 +1,62 @@
+| 항목 | 내용 |
+|---|---|
+| 문서 제목 | 검색 API 커넥션 풀 고갈 문제 개선 |
+| 문서 식별자 | SQ-010-01 |
+| 문서 목적 | 해당 트러블슈팅 이슈의 원인과 해결 과정을 기록한다. |
+| 책임자 | Devon.woo(@ImGdevel) |
+| 최초 작성일 | 2026.02.13 |
+| 최종 수정일 | 2026.02.13 |
+| 문서 버전 | v1.0 |
+
+<br>
+
+---
+
+<br>
+
+# 검색 API 커넥션 풀 고갈 문제 개선
+
+## 문제 상황
+- 2026-02-05 15:20:50 KST, Production `/api/v1/search` 전 요청 실패(429/504).
+- Hikari 로그: `Connection is not available ... (total=50, active=50, idle=0, waiting=199)` – 풀 고갈.
+- k6 부하 테스트(500 VU): `http_req_failed 100%`, `p95=5s`.
+
+## 문제 원인
+- `SearchService.search()`가 `@Transactional(readOnly = true)`로 커넥션 1개 점유.
+- 내부 `SearchHistoryRecorder.recordSearchHistory()`가 `@Transactional(REQUIRES_NEW)` → **추가 커넥션 1개**를 즉시 점유.
+- 결과: 한 요청이 동시에 2커넥션을 사용 → 풀 50개 기준 실효 동시성 25, 큐 대기 급증.
+- 일부 동시 검색 시 중복 INSERT 경합으로 커넥션 점유 시간이 더 길어짐.
+
+## 조치(2026-02-07)
+1) **비동기화로 커넥션 1개로 축소**
+   - `SearchHistoryRecorder`: `@Async("searchHistoryExecutor")` + 기본 `@Transactional`, REQUIRES_NEW 제거.
+   - 전용 스레드풀 `searchHistoryExecutor` 추가 (core 5 / max 10 / queue 100, prefix `search-history-`).
+2) **DB 유니크 인덱스 추가**
+   - `V20260207__add_unique_index_member_search_history.sql`
+   - 인덱스: `(member_id, keyword, deleted_at)`로 중복 INSERT/경합 방지.
+3) **타임아웃 단축**
+   - `hikari.connection-timeout` dev/prod/local 30s/20s → **10s**로 감소(고갈 시 빠른 fail).
+4) **관측 강화**
+   - 모든 프로필에서 `hibernate.generate_statistics` ON.
+   - AOP `transactional-query-logging` 활성화(dev/prod/test/local)로 @Transactional별 쿼리 수/시간 로깅.
+
+## 적용 파일
+- `app-api/src/main/java/com/tasteam/domain/search/service/SearchHistoryRecorder.java`
+- `app-api/src/main/java/com/tasteam/global/config/AsyncConfig.java`
+- `app-api/src/main/resources/db/migration/V20260207__add_unique_index_member_search_history.sql`
+- `app-api/src/main/resources/application.{dev,prod,local}.yml`
+- `app-api/src/test/resources/application-test.yml`
+
+## 개선된 부분 (예상하는 부분)
+- 요청당 커넥션 점유 2 → 1 감소 → 동시 처리량 2배.
+- 중복 INSERT로 인한 경합/예외 감소.
+- 풀 고갈 시 10초 내 빠른 실패로 큐 적체 완화.
+
+### 상위/연관 문서
+- [BE 트러블슈팅 로그]([BE]-트러블슈팅-로그)
+
+## 변경이력
+
+| 버전 | 일자 | 작성자 | 변경 내역 | 비고 |
+|---|---|---|---|---|
+| v1.0 | 2026.02.13 | Devon.woo - BE | 트러블슈팅 문서 작성 | - |
