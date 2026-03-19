@@ -78,9 +78,10 @@ app-api/src/main/resources/
 
 ## 다음 단계
 
-Phase 2 — 안정성 강화 (Should-Have):
+Phase 2 — 안정성 강화 (Should-Have): → [[Kafka] Consumer 클러스터링 Phase 2 — 안정성 강화]([Kafka]-Consumer-클러스터링-Phase2-안정성-강화)
+
 - P6: ConsumerRebalanceListener 구현
 - P7: NotificationOutboxScanner Redis 분산 Lock
 - P8: 토픽 파티션 수 3 설정 + concurrency 정렬
-- P9: fetch.min.bytes, fetch.max.wait.ms 추가
+- ~~P9: fetch.min.bytes, fetch.max.wait.ms 추가~~ (Phase 1에서 완료)
 - P10: DLQ 파티션 범위 안전 처리
