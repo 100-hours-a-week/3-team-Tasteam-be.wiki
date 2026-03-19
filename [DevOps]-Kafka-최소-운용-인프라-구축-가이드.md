@@ -7,10 +7,16 @@
 
 ---
 
-## 요약
+> **처음 구축이라면** → [[DevOps] Kafka Quick Start]([DevOps]-Kafka-Quick-Start) 를 먼저 보세요.
+> 이 문서는 각 설정의 배경과 이유를 다룹니다.
 
-**설정값 하나하나에 이유를 명시**했다. DevOps는 특정 설정의 배경을 모르면 장애 시 잘못된 방향으로 트러블슈팅하게 된다. 
-예를 들어 `transactionIdPrefix`에 hostname이 붙어있는 게 이상해 보여 고정값으로 바꾸면 멀티 인스턴스 배포 시 Kafka 브로커가 Producer를 강제 종료한다.
+---
+
+## 들어가기 전에: 이 문서의 목적
+
+이 문서 하나만 보고 Kafka 인프라를 구축할 수 있도록 작성됐다.
+
+**설정값 하나하나에 이유를 명시**했다. DevOps는 특정 설정의 배경을 모르면 장애 시 잘못된 방향으로 트러블슈팅하게 된다. 예를 들어 `transactionIdPrefix`에 hostname이 붙어있는 게 이상해 보여 고정값으로 바꾸면 멀티 인스턴스 배포 시 Kafka 브로커가 Producer를 강제 종료한다.
 
 BE 팀이 운영 중 실제로 마주쳤던 문제들을 P1~P5로 문서화해놨고, 이 가이드는 그 맥락 위에서 작성됐다.
 
@@ -147,26 +153,23 @@ Tasteam은 원래 Redis Streams로 메시지 큐를 운용했다. Kafka로 전�
 
 #### 네트워크 아키텍처 (단일)
 
-```
-┌────────────────────────── VPC ──────────────────────────────┐
-│                                                              │
-│  ┌─── Private Subnet ──────────────────────────────────┐   │
-│  │                                                       │   │
-│  │  ┌───────────────────┐    ┌────────────────────┐    │   │
-│  │  │  Kafka Broker     │    │  Kafka Connect     │    │   │
-│  │  │  (KRaft 겸 Ctrl)  │◄───│  :8083 (REST)      │    │   │
-│  │  │  :9092 (내부)     │    └────────────────────┘    │   │
-│  │  │  :9093 (KRaft)    │            │                  │   │
-│  │  │  :9101 (JMX)      │            ↓                  │   │
-│  │  └───────────────────┘         AWS S3                │   │
-│  │           ▲                                           │   │
-│  └───────────┼───────────────────────────────────────────┘   │
-│              │                                               │
-│  ┌─── Private Subnet ──────────────────────────────────┐   │
-│  │   BE API Server (ECS / EC2)                          │   │
-│  │   → KAFKA_BOOTSTRAP_SERVERS=<broker-ip>:9092         │   │
-│  └──────────────────────────────────────────────────────┘   │
-└──────────────────────────────────────────────────────────────┘
+```mermaid
+graph TB
+    subgraph VPC
+        subgraph subnet1["Private Subnet — Kafka"]
+            broker["Kafka Broker\n(KRaft 겸 Controller)\n:9092 / :9093 / :9101(JMX)"]
+            connect["Kafka Connect\n:8083(REST) / :9102(JMX)"]
+        end
+        subgraph subnet2["Private Subnet — App"]
+            be["BE API Server\nKAFKA_BOOTSTRAP_SERVERS=broker-ip:9092"]
+        end
+    end
+    s3[("AWS S3\ntasteam-analytics-prod")]
+
+    be -- "9092 (produce/consume)" --> broker
+    be -- "8083 (connector REST)" --> connect
+    connect -- "9092 (consume)" --> broker
+    connect -- "S3 PutObject" --> s3
 ```
 
 #### Security Group 규칙 (단일)
@@ -207,37 +210,31 @@ Tasteam은 원래 Redis Streams로 메시지 큐를 운용했다. Kafka로 전�
 
 #### 클러스터 토폴로지
 
-```
-┌─────────────────────────────── VPC ──────────────────────────────────┐
-│                                                                        │
-│  ┌─── Private Subnet ──────────────────────────────────────────────┐  │
-│  │                                                                   │  │
-│  │  ┌──────────────┐  KRaft Quorum   ┌──────────────────────────┐  │  │
-│  │  │  Controller  │◄────────────────│  Broker #1 (node.id=2)   │  │  │
-│  │  │  (node.id=1) │  :9093          │  :9092 (PLAINTEXT)       │  │  │
-│  │  │  :9093 only  │◄────────────────│  :9093 (KRaft peer)      │  │  │
-│  │  └──────────────┘                 └──────────────────────────┘  │  │
-│  │         ▲                                       ▲                │  │
-│  │         │ KRaft Quorum               Replication│                │  │
-│  │         └──────────────────────────────────────┤                │  │
-│  │                                    ┌────────────┴─────────────┐  │  │
-│  │                                    │  Broker #2 (node.id=3)   │  │  │
-│  │                                    │  :9092 (PLAINTEXT)       │  │  │
-│  │                                    │  :9093 (KRaft peer)      │  │  │
-│  │                                    └──────────────────────────┘  │  │
-│  │                                                                   │  │
-│  │  ┌──────────────────────────────────────────────────────────┐   │  │
-│  │  │  Kafka Connect                                            │   │  │
-│  │  │  CONNECT_BOOTSTRAP_SERVERS=broker1:9092,broker2:9092      │   │  │
-│  │  │  :8083 (REST API)                                         │   │  │
-│  │  └──────────────────────────────────────────────────────────┘   │  │
-│  └───────────────────────────────────────────────────────────────────┘  │
-│                                                                        │
-│  ┌─── Private Subnet ──────────────────────────────────────────────┐  │
-│  │  BE API Server                                                    │  │
-│  │  KAFKA_BOOTSTRAP_SERVERS=broker1-ip:9092,broker2-ip:9092         │  │
-│  └───────────────────────────────────────────────────────────────────┘  │
-└────────────────────────────────────────────────────────────────────────┘
+```mermaid
+graph TB
+    subgraph VPC
+        subgraph subnet1["Private Subnet — Kafka"]
+            ctrl["KRaft Controller\nnode.id=1\n:9093 only"]
+            b1["Broker #1\nnode.id=2\n:9092 / :9093"]
+            b2["Broker #2\nnode.id=3\n:9092 / :9093"]
+            connect["Kafka Connect\n:8083(REST)"]
+        end
+        subgraph subnet2["Private Subnet — App"]
+            be["BE API Server\nKAFKA_BOOTSTRAP_SERVERS=\nbroker1:9092,broker2:9092"]
+        end
+    end
+    s3[("AWS S3\ntasteam-analytics-prod")]
+
+    b1 -- "KRaft Quorum :9093" --> ctrl
+    b2 -- "KRaft Quorum :9093" --> ctrl
+    b1 -- "Replication :9092" <--> b2
+
+    be -- "9092 (produce/consume)" --> b1
+    be -- "9092 (failover)" --> b2
+    be -- "8083 (connector REST)" --> connect
+    connect -- "9092 (consume)" --> b1
+    connect -- "9092 (failover)" --> b2
+    connect -- "S3 PutObject" --> s3
 ```
 
 #### Security Group 규칙 (멀티)
