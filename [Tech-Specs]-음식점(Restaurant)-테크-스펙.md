@@ -538,7 +538,7 @@ LIMIT :size;
     - 음식점이 Soft Delete 될 때 이미지 파일을 즉시 물리 삭제하지 않는다.
     - 연결(DomainImage)은 제거하고, Image는 File 모듈 정책에 따라 Soft Delete/정리된다.
 
-참고: [[Tech-Specs]-파일(File)-도메인]
+참고: [[Tech-Specs]-파일(File)-도메인]([Tech-Specs]-파일(File)-도메인)
 
 인덱스 사용 규칙
 
