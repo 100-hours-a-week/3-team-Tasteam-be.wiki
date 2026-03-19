@@ -4,8 +4,8 @@
 | 문서 목적 | 백엔드 트러블슈팅 문서를 빠르게 찾고 요약 정보를 확인하기 위한 인덱스다. |
 | 책임자 | Devon.woo(@ImGdevel) |
 | 최초 작성일 | 2026.02.10 |
-| 최종 수정일 | 2026.03.16 |
-| 문서 버전 | v1.13 |
+| 최종 수정일 | 2026.03.19 |
+| 문서 버전 | v1.15 |
 
 <br>
 
@@ -14,6 +14,11 @@
 <br>
 
 ## 트러블슈팅 문서 목록
+
+### findHotRestaurants 병목 분석 및 쿼리 최적화 [링크]([Troubleshooting] findHotRestaurants 병목 분석 및 쿼리 최적화)
+- 메인 HOT 섹션 캐시 미스 시 `findHotRestaurants` 쿼리 병목을 nearby CTE 방식으로 줄인 과정 정리
+- 책임자: Devon.woo(@ImGdevel)
+- 작성일: 2026.03.19
 
 ### 알림 아웃박스 원자성 결함 수정 및 알림 중복 경로 제거 [링크]([Troubleshooting]-알림-아웃박스-원자성-결함-수정-및-알림-중복-경로-제거)
 - 알림 중복 경로 제거와 `BEFORE_COMMIT + MANDATORY` 전환으로 outbox 원자성 결함을 수정하고 현재 보장 수준을 정리
@@ -65,7 +70,7 @@
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.03.10
 
-### 어드민 SPA ES 모듈 격리로 인한 크로스 파일 참조 오류 [링크](https://github.com/100-hours-a-week/3-team-tasteam-wiki/wiki/%5BTroubleshooting%5D-%EC%96%B4%EB%93%9C%EB%AF%BC-SPA-ES-%EB%AA%A8%EB%93%88-%EA%B2%A9%EB%A6%AC%EB%A1%9C-%EC%9D%B8%ED%95%9C-%ED%81%AC%EB%A1%9C%EC%8A%A4-%ED%8C%8C%EC%9D%BC-%EC%B0%B8%EC%A1%B0-%EC%98%A4%EB%A5%98)
+### 어드민 SPA ES 모듈 격리로 인한 크로스 파일 참조 오류 [링크]([Troubleshooting]-어드민-SPA-ES-모듈-격리로-인한-크로스-파일-참조-오류)
 - 모듈 스코프에 따른 전역 참조 오류를 `window` 노출/호출 패턴 정리로 해결
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.03.10
@@ -298,6 +303,8 @@
 
 | 버전 | 일자 | 작성자 | 변경 내역 | 비고 |
 |---|---|---|---|---|
+| v1.15 | 2026.03.19 | Devon.woo - BE | 어드민 SPA ES 모듈 격리 트러블슈팅 문서를 로컬 위키로 이관하고 링크를 전환 | - |
+| v1.14 | 2026.03.19 | Devon.woo - BE | AP-012-01 findHotRestaurants 병목 분석 및 쿼리 최적화 문서 추가 | - |
 | v1.13 | 2026.03.16 | Devon.woo - BE | 로그 인덱스에 누락돼 있던 기존 BE 트러블슈팅 4건 링크 보강 | - |
 | v1.12 | 2026.03.16 | Devon.woo - BE | 알림 아웃박스 / Spring 테스트 컨텍스트 문서 추가 및 핵심 4건 본문 확장 반영 | - |
 | v1.11 | 2026.03.16 | Devon.woo - BE | docs 기준 최신 트러블슈팅 6건 위키 반영(검색/캐시/Redis 종료/ES 모듈 이슈) | - |

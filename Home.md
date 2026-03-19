@@ -62,11 +62,12 @@
 
 ### 최근 추가
 
+- [findHotRestaurants 병목 분석 및 쿼리 최적화]([Troubleshooting] findHotRestaurants 병목 분석 및 쿼리 최적화)
 - [LettuceConnectionFactory is STOPPING 오류]([Troubleshooting]-LettuceConnectionFactory-is-STOPPING-오류)
 - [검색 전략 EXPLAIN 분석 및 MV_SINGLE_PASS 설계]([Troubleshooting]-검색-전략-EXPLAIN-분석-MV-SINGLE-PASS-설계)
 - [검색 쿼리 구현본 EXPLAIN 검증]([Troubleshooting]-검색-쿼리-구현본-EXPLAIN-검증)
 - [Hibernate 파생 삭제와 INSERT 순서 역전 문제]([Troubleshooting]-Hibernate-파생-삭제와-INSERT-순서-역전-문제)
-- [어드민 SPA ES 모듈 격리로 인한 크로스 파일 참조 오류](https://github.com/100-hours-a-week/3-team-tasteam-wiki/wiki/%5BTroubleshooting%5D-%EC%96%B4%EB%93%9C%EB%AF%BC-SPA-ES-%EB%AA%A8%EB%93%88-%EA%B2%A9%EB%A6%AC%EB%A1%9C-%EC%9D%B8%ED%95%9C-%ED%81%AC%EB%A1%9C%EC%8A%A4-%ED%8C%8C%EC%9D%BC-%EC%B0%B8%EC%A1%B0-%EC%98%A4%EB%A5%98)
+- [어드민 SPA ES 모듈 격리로 인한 크로스 파일 참조 오류]([Troubleshooting]-어드민-SPA-ES-모듈-격리로-인한-크로스-파일-참조-오류)
 - [Reverse Geocode 엔드포인트 성능 개선]([Troubleshooting]-Reverse-Geocode-엔드포인트-성능-개선)
 
 ### 트러블슈팅 맵
@@ -76,6 +77,7 @@
 
 | [식별번호](링크) | 트러블 슈팅 문서 제목 | 날짜 | 책임자 |
 |---|---|---|---|
+| [AP-012-01]([Troubleshooting] findHotRestaurants 병목 분석 및 쿼리 최적화) | findHotRestaurants 병목 분석 및 쿼리 최적화 | 2026.03.19 | Devon |
 | [SQ-013-01]([Troubleshooting] fetchGroups 병목 분석 및 최적화) | fetchGroups 병목 분석 및 최적화 | 2026.03.18 | Devon |
 | [AP-011-01]([Troubleshooting]-알림-아웃박스-원자성-결함-수정-및-알림-중복-경로-제거) | 알림 아웃박스 원자성 결함 수정 및 알림 중복 경로 제거 | 2026.03.15 | Devon |
 | [AP-010-01]([Troubleshooting]-메인-캐시-정교화-및-고도화-Round-3) | 메인 섹션 캐시 정교화 트러블슈팅 로그 (Round 3) | 2026.03.14 | Devon |

@@ -20,6 +20,7 @@
 ## 트러블슈팅
 
 - [트러블슈팅 로그]([BE]-트러블슈팅-로그)
+- [findHotRestaurants 병목 분석 및 쿼리 최적화]([Troubleshooting] findHotRestaurants 병목 분석 및 쿼리 최적화)
 - [LettuceConnectionFactory is STOPPING 오류]([Troubleshooting]-LettuceConnectionFactory-is-STOPPING-오류)
 - [검색 전략 EXPLAIN 분석 및 MV_SINGLE_PASS 설계]([Troubleshooting]-검색-전략-EXPLAIN-분석-MV-SINGLE-PASS-설계)
 - [Hibernate 파생 삭제와 INSERT 순서 역전 문제]([Troubleshooting]-Hibernate-파생-삭제와-INSERT-순서-역전-문제)
