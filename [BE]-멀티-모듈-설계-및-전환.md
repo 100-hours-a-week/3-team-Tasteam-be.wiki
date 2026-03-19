@@ -70,81 +70,64 @@ include 'common:support'
 
 ```mermaid
 flowchart TB
-  classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px
-  classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px
-  classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px
-  classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px
-  classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px
-  classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px
+  classDef primary fill:#f8fafc,stroke:#334155,color:#0f172a,stroke-width:1px
+  classDef accent fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a,stroke-width:1px
+  classDef note fill:#eff6ff,stroke:#60a5fa,color:#1e3a8a,stroke-dasharray:3 2
 
-  subgraph Runtime["실행(조립)"]
+  subgraph AppLayer["app"]
     direction LR
-    API[":app:api <br /> public API / WebSocket / health"]
+    API[":app:api <br /> public API / WebSocket"]
     ADM[":app:admin <br /> admin API / admin SPA"]
-    BAT[":app:batch <br /> scheduler / runner / worker trigger"]
+    BAT[":app:batch <br /> scheduler / worker"]
   end
 
-  subgraph Platform["중심/기술"]
+  subgraph Assembly["조립 대상"]
+    direction LR
+
     subgraph Internal["internal"]
-      direction LR
-      WEB[":internal:web <br /> MVC / exception / swagger"]
-      SEC[":internal:security <br /> JWT / filter / security chain"]
-      OBS[":internal:observability <br /> metrics / tracing / logging / health"]
+      INT[":internal:* <br /> web / security / observability"]
     end
 
     subgraph Domain["domain"]
-      CORE[":domain:core <br /> entity / policy / service <br /> event / port contract"]
+      CORE[":domain:core <br /> entity / policy / service <br /> event / repository contract"]
     end
 
     subgraph Infra["infra"]
-      direction LR
-      PERSIST[":infra:persistence <br /> JPA / QueryDSL / Flyway"]
-      REDIS[":infra:redis <br /> cache / ratelimit / lua"]
-      MSG[":infra:messaging <br /> Kafka / Redis Stream / outbox"]
-      STORE[":infra:storage <br /> S3 / presigned URL"]
-      NOTI[":infra:notification <br /> FCM / mail / push"]
-      ANALYTICS[":infra:analytics <br /> PostHog / activity sink"]
-      WEBHOOK[":infra:webhook <br /> Discord / error webhook"]
-      GEO[":infra:geocode <br /> geocode adapter"]
-      AI[":infra:ai <br /> model / vector / AI adapter"]
+      INF[":infra:* <br /> persistence / redis / messaging <br /> storage / notification / geocode / ai"]
     end
   end
 
-  subgraph Support["하위 계층(기반)"]
-    SUP[":common:support <br /> dto / exception / util / base contract"]
+  subgraph Common["common"]
+    SUP[":common:support <br /> exception / dto / util / base contract"]
   end
 
-  API --> WEB
-  API --> SEC
+  API --> INT
   API --> CORE
+  API --> INF
 
-  ADM --> WEB
-  ADM --> SEC
+  ADM --> INT
   ADM --> CORE
+  ADM --> INF
 
-  BAT --> OBS
   BAT --> CORE
+  BAT --> INF
 
-  PERSIST --> CORE
-  REDIS --> CORE
-  MSG --> CORE
-  STORE --> CORE
-  NOTI --> CORE
-  ANALYTICS --> CORE
-  WEBHOOK --> CORE
-  GEO --> CORE
-  AI --> CORE
-
-  WEB --> SUP
-  SEC --> SUP
-  OBS --> SUP
+  INF --> CORE
+  INT --> SUP
   CORE --> SUP
+  INF --> SUP
 
-  class API,ADM,BAT layerClient
-  class WEB,SEC,OBS layerApi
-  class CORE layerService
-  class PERSIST,REDIS,MSG,STORE,NOTI,ANALYTICS,WEBHOOK,GEO,AI layerExternal
-  class SUP layerCore
+  class API,ADM,BAT accent
+  class CORE accent
+  class INT,INF primary
+  class SUP note
+
+  style AppLayer fill:#eff6ff,stroke:#93c5fd,color:#0f172a
+  style Assembly fill:#f8fafc,stroke:#cbd5e1,color:#0f172a
+  style Internal fill:#f8fafc,stroke:#cbd5e1,color:#0f172a
+  style Domain fill:#f8fafc,stroke:#cbd5e1,color:#0f172a
+  style Infra fill:#f8fafc,stroke:#cbd5e1,color:#0f172a
+  style Common fill:#f8fafc,stroke:#cbd5e1,color:#0f172a
 ```
 
 ## 현재 실제 구조
