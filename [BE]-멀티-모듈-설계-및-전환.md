@@ -1,3 +1,4 @@
+# [BE] 멀티 모듈 설계 및 전환
 
 Tasteam 백엔드는 현재 `settings.gradle`에 `app-api` 하나만 포함한 단일 실행 모듈이다.
 이 문서는 [백엔드 전체 구조 인벤토리]([BE]-백엔드-전체-구조-인벤토리)와 실제 저장소 구조를 기준으로, `app-api`를 멀티 모듈로 분리하는 작업 지시서로 사용한다.
@@ -16,6 +17,135 @@ Tasteam 백엔드는 현재 `settings.gradle`에 `app-api` 하나만 포함한 �
 | 작업 방식 | 패키지 rename은 최소화하고, module split과 port extraction을 먼저 한다 |
 | 목표 구조 | `app / domain:core / internal / infra / common:support` |
 | 목표 구조 보정 | 실제 패키지에 `analytics`, `webhook` 축이 이미 있으므로 `infra:analytics`, `infra:webhook`를 목표 모듈에 추가한다 |
+
+## 목표 구조
+
+분리 완료 후 `settings.gradle`은 아래를 기준으로 맞춘다.
+
+```gradle
+include 'app:api'
+include 'app:admin'
+include 'app:batch'
+
+include 'domain:core'
+
+include 'internal:web'
+include 'internal:security'
+include 'internal:observability'
+
+include 'infra:persistence'
+include 'infra:redis'
+include 'infra:messaging'
+include 'infra:storage'
+include 'infra:notification'
+include 'infra:analytics'
+include 'infra:webhook'
+include 'infra:geocode'
+include 'infra:ai'
+
+include 'common:support'
+```
+
+| 모듈 | 책임 |
+|---|---|
+| `app:api` | public REST, WebSocket/STOMP, health, test endpoint |
+| `app:admin` | admin REST, admin SPA 정적 리소스, admin 전용 운영 endpoint |
+| `app:batch` | `@Scheduled`, batch runner, worker trigger, replay/scan trigger |
+| `domain:core` | entity, policy, domain service, domain event, port contract |
+| `internal:web` | MVC, 예외 응답, validation, swagger, 공통 웹 설정 |
+| `internal:security` | security chain, JWT, OAuth, argument resolver, logout/filter |
+| `internal:observability` | logging, metrics, tracing, diagnostics, async executor observability |
+| `infra:persistence` | JPA, QueryDSL, JDBC adapter, Flyway, `db/migration` |
+| `infra:redis` | Redis client/config, cache, ratelimit, `redis/lua` |
+| `infra:messaging` | Kafka, Redis Stream, MQ admin/trace, outbox adapter |
+| `infra:storage` | S3, presigned URL, file storage |
+| `infra:notification` | FCM, mail, push delivery adapter, email template |
+| `infra:analytics` | PostHog, activity dispatch sink |
+| `infra:webhook` | Discord/error webhook |
+| `infra:geocode` | Nominatim, Naver geocode client |
+| `infra:ai` | AI client, vector adapter |
+| `common:support` | base DTO, 예외 타입, 공용 util, 최소 공통 계약 |
+
+가장 먼저 이 구조를 기준으로 모듈을 만든다. 세부 이동 규칙은 아래 매핑 표를 따른다.
+
+```mermaid
+flowchart TB
+  classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px
+  classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px
+  classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px
+  classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px
+  classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px
+  classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px
+
+  subgraph Runtime["실행(조립)"]
+    direction LR
+    API[":app:api <br /> public API / WebSocket / health"]
+    ADM[":app:admin <br /> admin API / admin SPA"]
+    BAT[":app:batch <br /> scheduler / runner / worker trigger"]
+  end
+
+  subgraph Platform["중심/기술"]
+    subgraph Internal["internal"]
+      direction LR
+      WEB[":internal:web <br /> MVC / exception / swagger"]
+      SEC[":internal:security <br /> JWT / filter / security chain"]
+      OBS[":internal:observability <br /> metrics / tracing / logging / health"]
+    end
+
+    subgraph Domain["domain"]
+      CORE[":domain:core <br /> entity / policy / service <br /> event / port contract"]
+    end
+
+    subgraph Infra["infra"]
+      direction LR
+      PERSIST[":infra:persistence <br /> JPA / QueryDSL / Flyway"]
+      REDIS[":infra:redis <br /> cache / ratelimit / lua"]
+      MSG[":infra:messaging <br /> Kafka / Redis Stream / outbox"]
+      STORE[":infra:storage <br /> S3 / presigned URL"]
+      NOTI[":infra:notification <br /> FCM / mail / push"]
+      ANALYTICS[":infra:analytics <br /> PostHog / activity sink"]
+      WEBHOOK[":infra:webhook <br /> Discord / error webhook"]
+      GEO[":infra:geocode <br /> geocode adapter"]
+      AI[":infra:ai <br /> model / vector / AI adapter"]
+    end
+  end
+
+  subgraph Support["하위 계층(기반)"]
+    SUP[":common:support <br /> dto / exception / util / base contract"]
+  end
+
+  API --> WEB
+  API --> SEC
+  API --> CORE
+
+  ADM --> WEB
+  ADM --> SEC
+  ADM --> CORE
+
+  BAT --> OBS
+  BAT --> CORE
+
+  PERSIST --> CORE
+  REDIS --> CORE
+  MSG --> CORE
+  STORE --> CORE
+  NOTI --> CORE
+  ANALYTICS --> CORE
+  WEBHOOK --> CORE
+  GEO --> CORE
+  AI --> CORE
+
+  WEB --> SUP
+  SEC --> SUP
+  OBS --> SUP
+  CORE --> SUP
+
+  class API,ADM,BAT layerClient
+  class WEB,SEC,OBS layerApi
+  class CORE layerService
+  class PERSIST,REDIS,MSG,STORE,NOTI,ANALYTICS,WEBHOOK,GEO,AI layerExternal
+  class SUP layerCore
+```
 
 ## 현재 실제 구조
 
@@ -71,102 +201,6 @@ flowchart LR
   GLOBAL -.-> BATCH
   GLOBAL -.-> DOMAIN
   GLOBAL -.-> INFRA
-```
-
-## 목표 구조
-
-분리 완료 후 `settings.gradle`은 아래를 기준으로 맞춘다.
-
-```gradle
-include 'app:api'
-include 'app:admin'
-include 'app:batch'
-
-include 'domain:core'
-
-include 'internal:web'
-include 'internal:security'
-include 'internal:observability'
-
-include 'infra:persistence'
-include 'infra:redis'
-include 'infra:messaging'
-include 'infra:storage'
-include 'infra:notification'
-include 'infra:analytics'
-include 'infra:webhook'
-include 'infra:geocode'
-include 'infra:ai'
-
-include 'common:support'
-```
-
-| 모듈 | 책임 |
-|---|---|
-| `app:api` | public REST, WebSocket/STOMP, health, test endpoint |
-| `app:admin` | admin REST, admin SPA 정적 리소스, admin 전용 운영 endpoint |
-| `app:batch` | `@Scheduled`, batch runner, worker trigger, replay/scan trigger |
-| `domain:core` | entity, policy, domain service, domain event, port contract |
-| `internal:web` | MVC, 예외 응답, validation, swagger, 공통 웹 설정 |
-| `internal:security` | security chain, JWT, OAuth, argument resolver, logout/filter |
-| `internal:observability` | logging, metrics, tracing, diagnostics, async executor observability |
-| `infra:persistence` | JPA, QueryDSL, JDBC adapter, Flyway, `db/migration` |
-| `infra:redis` | Redis client/config, cache, ratelimit, `redis/lua` |
-| `infra:messaging` | Kafka, Redis Stream, MQ admin/trace, outbox adapter |
-| `infra:storage` | S3, presigned URL, file storage |
-| `infra:notification` | FCM, mail, push delivery adapter, email template |
-| `infra:analytics` | PostHog, activity dispatch sink |
-| `infra:webhook` | Discord/error webhook |
-| `infra:geocode` | Nominatim, Naver geocode client |
-| `infra:ai` | AI client, vector adapter |
-| `common:support` | base DTO, 예외 타입, 공용 util, 최소 공통 계약 |
-
-대표 의존만 표시한다. 세부 이동 규칙은 아래 매핑 표를 따른다.
-
-```mermaid
-flowchart TB
-  classDef primary fill:#f8fafc,stroke:#334155,color:#0f172a,stroke-width:1px
-  classDef accent fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a,stroke-width:1px
-  classDef note fill:#eff6ff,stroke:#60a5fa,color:#1e3a8a,stroke-dasharray:3 2
-
-  subgraph AppLayer["app"]
-    direction LR
-    API[":app:api <br /> public API / WebSocket / health"]:::accent
-    ADM[":app:admin <br /> admin API / admin SPA"]:::accent
-    BAT[":app:batch <br /> scheduler / runner / worker trigger"]:::accent
-  end
-
-  subgraph Internal["internal"]
-    INT[":internal:* <br /> web / security / observability"]:::primary
-  end
-
-  subgraph Domain["domain"]
-    CORE[":domain:core <br /> entity / policy / service <br /> event / port contract"]:::accent
-  end
-
-  subgraph Infra["infra"]
-    INF[":infra:* <br /> persistence / redis / messaging / storage <br /> notification / analytics / webhook <br /> geocode / ai"]:::primary
-  end
-
-  subgraph Common["common"]
-    SUP[":common:support <br /> dto / exception / util / base contract"]:::note
-  end
-
-  API --> INT
-  API --> CORE
-  API --> INF
-
-  ADM --> INT
-  ADM --> CORE
-  ADM --> INF
-
-  BAT --> CORE
-  BAT --> INF
-
-  INT --> SUP
-  CORE --> SUP
-  INF --> CORE
-  INF --> SUP
 ```
 
 ## 분리 규칙
