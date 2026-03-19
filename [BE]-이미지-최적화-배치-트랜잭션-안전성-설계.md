@@ -430,6 +430,6 @@ public void reconcileS3AndDatabase() {
 
 ## 참고 문서
 
-- [이미지 최적화 배치 트러블슈팅]([Troubleshooting] 이미지 최적화 배치 작업 트러블슈팅)
-- [이미지 정리 배치 트러블슈팅]([Troubleshooting] 이미지 정리 배치 작업)
+- [이미지 최적화 배치 트러블슈팅]([Troubleshooting]-이미지-최적화-배치-작업-트러블슈팅)
+- [이미지 정리 배치 트러블슈팅]([Troubleshooting]-이미지-정리-배치-작업)
 - [이미지 정책](https://github.com/100-hours-a-week/3-team-tasteam-be/blob/develop/docs/policy/image-policy.md)

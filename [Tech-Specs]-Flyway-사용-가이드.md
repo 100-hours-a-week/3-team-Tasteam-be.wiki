@@ -187,5 +187,5 @@ app-api/
 ## 11) 관련 문서
 
 - [\[Tech-Specs\]-Flyway-컨벤션]([Tech-Specs]-Flyway-컨벤션)
-- [\[Troubleshooting\] Enum 수정 시 CHECK 제약 자동 반영이 안 되던 문제]([Troubleshooting] Enum 수정 시 CHECK 제약 자동 반영이 안 되던 문제)
+- [\[Troubleshooting\] Enum 수정 시 CHECK 제약 자동 반영이 안 되던 문제]([Troubleshooting]-Enum-수정-시-CHECK-제약-자동-반영이-안-되던-문제)
 

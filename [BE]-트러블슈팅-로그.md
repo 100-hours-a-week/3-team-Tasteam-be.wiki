@@ -15,7 +15,7 @@
 
 ## 트러블슈팅 문서 목록
 
-### findHotRestaurants 병목 분석 및 쿼리 최적화 [링크]([Troubleshooting] findHotRestaurants 병목 분석 및 쿼리 최적화)
+### findHotRestaurants 병목 분석 및 쿼리 최적화 [링크]([Troubleshooting]-findHotRestaurants-병목-분석-및-쿼리-최적화)
 - 메인 HOT 섹션 캐시 미스 시 `findHotRestaurants` 쿼리 병목을 nearby CTE 방식으로 줄인 과정 정리
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.03.19
@@ -130,7 +130,7 @@
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.03.06
 
-### 좋아요 동시성 및 타임스탬프 정합성 이슈 처리 [링크]([Troubleshooting] 좋아요 동시성 및 타임스탬프 정합성 이슈 처리)
+### 좋아요 동시성 및 타임스탬프 정합성 이슈 처리 [링크]([Troubleshooting]-좋아요-동시성-및-타임스탬프-정합성-이슈-처리)
 - 좋아요 동시성 처리와 타임스탬프 정합성 이슈 해결
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.03.02
@@ -160,37 +160,37 @@
 - 책임자: Sei.Jang(@Y0unse0)
 - 작성일: 2026.02.20
 
-### 이미지 최적화 배치 작업 트러블슈팅 [링크]([Troubleshooting] 이미지 최적화 배치 작업 트러블슈팅)
+### 이미지 최적화 배치 작업 트러블슈팅 [링크]([Troubleshooting]-이미지-최적화-배치-작업-트러블슈팅)
 - 기존 이미지를 스캔해 리사이즈와 WebP 변환을 수행하는 배치 작업 이슈 정리
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.02.15
 
-### 이미지 정리 배치 작업 [링크]([Troubleshooting] 이미지 정리 배치 작업)
+### 이미지 정리 배치 작업 [링크]([Troubleshooting]-이미지-정리-배치-작업)
 - 만료되었거나 삭제 대상인 이미지를 S3에서 정리하는 배치 작업 정리
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.02.15
 
-### 병렬 테스트에서 Mockito Bean 충돌 [링크]([Troubleshooting] 병렬 테스트에서 Mockito Bean 충돌)
+### 병렬 테스트에서 Mockito Bean 충돌 [링크]([Troubleshooting]-병렬-테스트에서-Mockito-Bean-충돌)
 - 병렬 테스트 환경에서 공유된 Mockito Bean 스텁이 충돌하던 문제 정리
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.02.15
 
-### 검색 쿼리 전략 비교 보고서 [링크]([Troubleshooting] 검색 쿼리 전략 비교 보고서)
+### 검색 쿼리 전략 비교 보고서 [링크]([Troubleshooting]-검색-쿼리-전략-비교-보고서)
 - 검색 정확도와 거리 정렬을 함께 맞추기 위한 검색 쿼리 전략 비교
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.02.15
 
-### 검색 쿼리 실행계획 비교 (서브쿼리 vs 조인) [링크]([Troubleshooting] 검색 쿼리 실행계획 비교 (서브쿼리 vs 조인))
+### 검색 쿼리 실행계획 비교 (서브쿼리 vs 조인) [링크]([Troubleshooting]-검색-쿼리-실행계획-비교-(서브쿼리-vs-조인))
 - 검색 쿼리에서 서브쿼리와 조인 방식의 실행계획 차이 비교
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.02.15
 
-### 검색 쿼리 1단계-2단계 비교 (TRGM + 유사도) [링크]([Troubleshooting] 검색 쿼리 1단계-2단계 비교 (TRGM + 유사도))
+### 검색 쿼리 1단계-2단계 비교 (TRGM + 유사도) [링크]([Troubleshooting]-검색-쿼리-1단계-2단계-비교-(TRGM-+-유사도))
 - TRGM과 유사도 기반 검색에서 1단계·2단계 전략의 성능 차이 비교
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.02.15
 
-### SecurityConfig CGLIB + DevTools 클래스로더 충돌 [링크]([Troubleshooting] SecurityConfig CGLIB + DevTools 클래스로더 충돌)
+### SecurityConfig CGLIB + DevTools 클래스로더 충돌 [링크]([Troubleshooting]-SecurityConfig-CGLIB-+-DevTools-클래스로더-충돌)
 - DevTools 클래스 로더와 SecurityConfig 프록시 충돌로 앱이 시작되지 않던 문제 정리
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.02.15
@@ -200,22 +200,22 @@
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.02.15
 
-### SearchService - 검색 히스토리 및 그룹 검색 쿼리 트러블슈팅 [링크]([Troubleshooting] SearchService - 검색 히스토리 및 그룹 검색 쿼리 트러블슈팅)
+### SearchService - 검색 히스토리 및 그룹 검색 쿼리 트러블슈팅 [링크]([Troubleshooting]-SearchService---검색-히스토리-및-그룹-검색-쿼리-트러블슈팅)
 - 검색 히스토리 저장과 그룹 검색 쿼리 구현 중 만난 핵심 이슈 정리
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.02.15
 
-### SearchQueryRepositoryTest 쿼리 타입 오류 정리 [링크]([Troubleshooting] SearchQueryRepositoryTest 쿼리 타입 오류 정리)
+### SearchQueryRepositoryTest 쿼리 타입 오류 정리 [링크]([Troubleshooting]-SearchQueryRepositoryTest-쿼리-타입-오류-정리)
 - SearchQueryRepositoryTest 작성 중 만난 함수 인자 타입과 쿼리 구성 오류 정리
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.02.15
 
-### S3StorageClient - AWSCredentialsProvider 빈 누락 [링크]([Troubleshooting] S3StorageClient - AWSCredentialsProvider 빈 누락)
+### S3StorageClient - AWSCredentialsProvider 빈 누락 [링크]([Troubleshooting]-S3StorageClient---AWSCredentialsProvider-빈-누락)
 - S3StorageClient 생성에 필요한 인증 빈이 없어 애플리케이션 기동이 실패하던 문제 정리
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.02.15
 
-### RestaurantQueryRepositoryImpl - Map.of() NullPointerException [링크]([Troubleshooting] RestaurantQueryRepositoryImpl - Map.of() NullPointerException)
+### RestaurantQueryRepositoryImpl - Map.of() NullPointerException [링크]([Troubleshooting]-RestaurantQueryRepositoryImpl---Map.of()-NullPointerException)
 - `Map.of()` 에 null 값이 들어가면서 `NullPointerException`이 발생하던 문제 정리
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.02.15
@@ -225,12 +225,12 @@
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.02.15
 
-### Enum 수정 시 CHECK 제약 자동 반영이 안 되던 문제 [링크]([Troubleshooting] Enum 수정 시 CHECK 제약 자동 반영이 안 되던 문제)
+### Enum 수정 시 CHECK 제약 자동 반영이 안 되던 문제 [링크]([Troubleshooting]-Enum-수정-시-CHECK-제약-자동-반영이-안-되던-문제)
 - enum 값 변경 후 DB CHECK 제약이 자동 반영되지 않아 INSERT와 UPDATE가 실패하던 문제 정리
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.02.15
 
-### Controller Docs Interface 구현 시 @Valid 제약 조건 충돌 [링크]([Troubleshooting]-Controller Docs Interface 구현 시 @Valid 제약 조건 충돌)
+### Controller Docs Interface 구현 시 @Valid 제약 조건 충돌 [링크]([Troubleshooting]-Controller-Docs-Interface-구현-시-@Valid-제약-조건-충돌)
 - Controller와 Docs interface에 `@Valid` 제약을 중복 선언해 Bean Validation 충돌이 나던 문제 정리
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.02.15
@@ -240,7 +240,7 @@
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.02.13
 
-### 검색 API 커넥션 풀 고갈 (REQUIRES_NEW로 2배 커넥션 점유) [링크]([Troubleshooting] 검색 API 커넥션 풀 고갈 (REQUIRES_NEW로 2배 커넥션 점유))
+### 검색 API 커넥션 풀 고갈 (REQUIRES_NEW로 2배 커넥션 점유) [링크]([Troubleshooting]-검색-API-커넥션-풀-고갈-(REQUIRES_NEW로-2배-커넥션-점유))
 - `REQUIRES_NEW`로 요청당 커넥션을 2개씩 점유해 검색 API에서 풀 고갈이 발생하던 문제 정리
 - 책임자: Devon.woo(@ImGdevel)
 - 작성일: 2026.02.13

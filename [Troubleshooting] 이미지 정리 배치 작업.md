@@ -197,7 +197,7 @@ WHERE status = 'PENDING' AND deleted_at IS NOT NULL;
 
 ## 관련 문서
 - [File 모듈 테크 스펙]([Tech-Specs]-파일(File)-도메인)
-- [이미지 최적화 배치 작업]([Troubleshooting] 이미지 최적화 배치 작업 트러블슈팅)
+- [이미지 최적화 배치 작업]([Troubleshooting]-이미지-최적화-배치-작업-트러블슈팅)
 - [이미지 정책](https://github.com/100-hours-a-week/3-team-tasteam-be/blob/develop/docs/policy/image-policy.md)
 
 ### 상위/연관 문서
