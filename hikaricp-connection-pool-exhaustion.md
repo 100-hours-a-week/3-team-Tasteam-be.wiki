@@ -563,9 +563,9 @@ k6 run --vus 100 --duration 10m load-test.js
 | 20:20 | 설정 수정 및 문서화 |
 
 ## 담당자
-- 분석: Claude Code
-- 조치: [담당자명]
-- 검토: [검토자명]
+- 분석: Clay
+- 조치: Clay / Devon
+- 검토: Clay / Devon
 
 ---
 
