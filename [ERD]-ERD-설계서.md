@@ -8,7 +8,7 @@
 
 ## 목차
 
-- [ERD](#ERD (Entity Relationship Diagram))
+- [ERD](#erd-entity-relationship-diagram)
 - [테이블 정의서](#테이블-정의서)
 - [참고 자료](#참고-자료)
 - [변경 이력](#변경-이력)

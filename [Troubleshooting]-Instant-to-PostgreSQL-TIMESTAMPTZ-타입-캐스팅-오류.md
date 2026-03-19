@@ -308,7 +308,7 @@ spring:
 
 ## 참고 자료
 
-- [PostgreSQL JDBC Types](https://jdbc.postgresql.org/documentation/head/java8-date-time.html)
+- [PostgreSQL JDBC Types](https://jdbc.postgresql.org/documentation/query/#using-java-8-date-and-time-classes)
 - [Java Time API Best Practices](https://docs.oracle.com/javase/tutorial/datetime/)
 - Spring Data JDBC Reference Documentation
 

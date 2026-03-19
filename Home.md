@@ -77,7 +77,7 @@
 <details>
 <summary>열고 닫기</summary>
 
-| [식별번호](링크) | 트러블 슈팅 문서 제목 | 날짜 | 책임자 |
+| 식별번호 | 트러블 슈팅 문서 제목 | 날짜 | 책임자 |
 |---|---|---|---|
 | [AP-012-01]([Troubleshooting] findHotRestaurants 병목 분석 및 쿼리 최적화) | findHotRestaurants 병목 분석 및 쿼리 최적화 | 2026.03.19 | Devon |
 | [SQ-013-01]([Troubleshooting] fetchGroups 병목 분석 및 최적화) | fetchGroups 병목 분석 및 최적화 | 2026.03.18 | Devon |

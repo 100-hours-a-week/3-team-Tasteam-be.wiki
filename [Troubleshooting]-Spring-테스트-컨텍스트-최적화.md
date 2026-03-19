@@ -18,7 +18,7 @@
 
 > **작성일**: 2026-03-01
 > **대상 브랜치**: `perf/test-code-optimization`
-> **PR**: [#perf/test-code-optimization](https://github.com/100-hours-a-week/3-team-Tasteam-be/tree/perf/test-code-optimization)
+> **저장소**: [3-team-tasteam-be](https://github.com/100-hours-a-week/3-team-tasteam-be)
 
 ---
 

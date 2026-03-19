@@ -20,7 +20,7 @@
    - [4-1. 메시지 보존/재처리 한계](#4-1-메시지-보존재처리-한계)
    - [4-2. 파티션/확장성 한계](#4-2-파티션확장성-한계)
    - [4-3. 운영 복잡도](#4-3-운영-복잡도)
-   - [4-4. 데이터 독립성 부재](#4-4-데이터-독립성-부재)
+   - [4-4. 데이터 독립성 부재](#4-4-데이터-독립성-부재-캐시와-스트림-공존-리스크)
 5. [Kafka 전환 근거](#5-kafka-전환-근거)
 6. [전환 시점 판단 기준](#6-전환-시점-판단-기준)
 7. [전환 전략 (단계별)](#7-전환-전략-단계별)
@@ -671,5 +671,5 @@ After:  [ChatMessageProducer] → [Kafka Topic: chat.messages (partitioned by ro
 
 - [메시지 큐 모듈 테크 스펙]([Tech-Specs]-메시지-큐(Message-Queue)-모듈-테크-스펙) — 현재 MQ 추상화 계층 설계 문서
 - [Apache Kafka Documentation](https://kafka.apache.org/documentation/)
-- [Redis Streams Introduction](https://redis.io/docs/data-types/streams/)
+- [Redis Streams Introduction](https://redis.io/docs/latest/develop/data-types/streams/)
 - [AWS MSK (Managed Streaming for Apache Kafka)](https://aws.amazon.com/msk/)
