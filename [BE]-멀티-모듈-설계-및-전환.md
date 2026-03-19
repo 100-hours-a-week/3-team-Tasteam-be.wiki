@@ -41,101 +41,68 @@ Tasteam 백엔드의 목표 모듈 구조와 전환 기준을 같이 관리하�
 :common:support
 ```
 
+대표 의존만 표시한다. 세부 허용 관계는 아래 의존 방향 표를 따른다.
+
 ```mermaid
 flowchart TB
-  subgraph Apps["app"]
+  classDef primary fill:#f8fafc,stroke:#334155,color:#0f172a,stroke-width:1px
+  classDef accent fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a,stroke-width:1px
+  classDef note fill:#eff6ff,stroke:#60a5fa,color:#1e3a8a,stroke-dasharray:3 2
+
+  subgraph AppLayer["app"]
+    direction LR
     API[":app:api <br /> public API / WebSocket"]
     ADM[":app:admin <br /> admin API / admin SPA"]
     BAT[":app:batch <br /> scheduler / worker"]
   end
 
-  subgraph Domain["domain"]
-    CORE[":domain:core <br /> entity / policy / service / event / repository contract"]
+  subgraph Assembly["조립 대상"]
+    direction LR
+
+    subgraph Internal["internal"]
+      INT[":internal:* <br /> web / security / observability"]
+    end
+
+    subgraph Domain["domain"]
+      CORE[":domain:core <br /> entity / policy / service <br /> event / repository contract"]
+    end
+
+    subgraph Infra["infra"]
+      INF[":infra:* <br /> persistence / redis / messaging <br /> storage / notification / geocode / ai"]
+    end
   end
 
-  subgraph Internal["internal"]
-    WEB[":internal:web <br /> MVC / exception / swagger"]
-    SEC[":internal:security <br /> JWT / filter / security chain"]
-    OBS[":internal:observability <br /> metrics / tracing / logging / health"]
-  end
-
-  subgraph Infra["infra"]
-    PERSIST[":infra:persistence <br /> JPA / QueryDSL / Flyway"]
-    REDIS[":infra:redis <br /> cache / stream / rate limit"]
-    MSG[":infra:messaging <br /> Kafka / MQ / outbox adapter"]
-    STORE[":infra:storage <br /> S3 / file"]
-    NOTI[":infra:notification <br /> FCM / WebPush / mail"]
-    GEO[":infra:geocode <br /> geocode adapter"]
-    AI[":infra:ai <br /> model / vector / AI adapter"]
-  end
-
-  subgraph Support["common"]
+  subgraph Common["common"]
     SUP[":common:support <br /> exception / dto / util / base contract"]
   end
 
+  API --> INT
   API --> CORE
-  API --> WEB
-  API --> SEC
-  API --> OBS
-  API --> PERSIST
-  API --> REDIS
-  API --> MSG
-  API --> STORE
-  API --> NOTI
-  API --> GEO
-  API --> AI
-  API --> SUP
+  API --> INF
 
+  ADM --> INT
   ADM --> CORE
-  ADM --> WEB
-  ADM --> SEC
-  ADM --> OBS
-  ADM --> PERSIST
-  ADM --> REDIS
-  ADM --> MSG
-  ADM --> STORE
-  ADM --> NOTI
-  ADM --> GEO
-  ADM --> AI
-  ADM --> SUP
+  ADM --> INF
 
   BAT --> CORE
-  BAT --> OBS
-  BAT --> PERSIST
-  BAT --> REDIS
-  BAT --> MSG
-  BAT --> STORE
-  BAT --> NOTI
-  BAT --> GEO
-  BAT --> AI
-  BAT --> SUP
+  BAT --> INF
 
-  PERSIST --> CORE
-  REDIS --> CORE
-  MSG --> CORE
-  STORE --> CORE
-  NOTI --> CORE
-  GEO --> CORE
-  AI --> CORE
-
+  INF --> CORE
+  INT --> SUP
   CORE --> SUP
-  WEB --> SUP
-  SEC --> SUP
-  OBS --> SUP
-  PERSIST --> SUP
-  REDIS --> SUP
-  MSG --> SUP
-  STORE --> SUP
-  NOTI --> SUP
-  GEO --> SUP
-  AI --> SUP
-
-  classDef primary fill:#f8fafc,stroke:#334155,color:#0f172a,stroke-width:1px
-  classDef accent fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a,stroke-width:1px
-  classDef note fill:#eff6ff,stroke:#60a5fa,color:#1e3a8a,stroke-dasharray:3 2
+  INF --> SUP
 
   class API,ADM,BAT accent
-  class CORE,WEB,SEC,OBS,PERSIST,REDIS,MSG,STORE,NOTI,GEO,AI,SUP primary
+  class CORE accent
+  class INT,INF primary
+  class SUP note
+
+  style AppLayer fill:#eff6ff,stroke:#93c5fd,color:#0f172a
+  style Assembly fill:#f8fafc,stroke:#cbd5e1,color:#0f172a
+  style Internal fill:#f8fafc,stroke:#cbd5e1,color:#0f172a
+  style Domain fill:#f8fafc,stroke:#cbd5e1,color:#0f172a
+  style Infra fill:#f8fafc,stroke:#cbd5e1,color:#0f172a
+  style Common fill:#f8fafc,stroke:#cbd5e1,color:#0f172a
 ```
 
 ## 계층 규칙
