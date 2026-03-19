@@ -147,19 +147,19 @@ flowchart LR
     SubGroup -->|belongs to| Group
 
 %% 레이어/역할 기반 색상
-classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px;
-classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px;
-classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px;
-classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px;
-classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px;
-classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px;
-classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px;
-class Member layerClient;
-class Review layerApi;
-class Restaurant,SubGroup layerService;
-class Group layerExternal;
+classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px
+classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px
+classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px
+classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px
+classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px
+classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px
+classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px
+class Member layerClient
+class Review layerApi
+class Restaurant,SubGroup layerService
+class Group layerExternal
 
-linkStyle default stroke:#64748B,stroke-width:1.1px;
+linkStyle default stroke:#64748B,stroke-width:1.1px
 ```
 
 **외부 모듈 간 의존성**
@@ -198,24 +198,24 @@ flowchart LR
     Batch --> AI
 
 %% 레이어/역할 기반 색상
-classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px;
-classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px;
-classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px;
-classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px;
-classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px;
-classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px;
-classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px;
-class Geo layerApi;
-class Batch,Restaurant layerService;
-class MQ layerData;
-class AI layerExternal;
+classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px
+classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px
+classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px
+classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px
+classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px
+classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px
+classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px
+class Geo layerApi
+class Batch,Restaurant layerService
+class MQ layerData
+class AI layerExternal
 
 %% 서브그래프 강조
-style Domains fill:#EFF6FF,stroke:#2563EB,stroke-width:1px,color:#0F172A;
-style Async fill:#F0FDF4,stroke:#16A34A,stroke-width:1px,color:#0F172A;
-style External fill:#FFF7ED,stroke:#EA580C,stroke-width:1px,color:#0F172A;
+style Domains fill:#EFF6FF,stroke:#2563EB,stroke-width:1px,color:#0F172A
+style Async fill:#F0FDF4,stroke:#16A34A,stroke-width:1px,color:#0F172A
+style External fill:#FFF7ED,stroke:#EA580C,stroke-width:1px,color:#0F172A
 
-linkStyle default stroke:#64748B,stroke-width:1.1px;
+linkStyle default stroke:#64748B,stroke-width:1.1px
 ```
 
 ---
@@ -444,7 +444,7 @@ GET /api/v1/restaurants?latitude=37.395&longitude=127.11&radiusMeter=3000&foodCa
 ```mermaid
 erDiagram
     Restaurant ||--|| RestaurantAddress : has
-    Restaurant ||--o{ DomainImage : has (대표 이미지 링크)
+    Restaurant ||--o{ DomainImage : 대표이미지
     Restaurant ||--o{ RestaurantFoodCategory : "mapped by"
     RestaurantFoodCategory }o--|| FoodCategory : "refers to"
     Restaurant ||--o{ MenuCategory : has

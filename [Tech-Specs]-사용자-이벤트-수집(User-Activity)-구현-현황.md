@@ -108,25 +108,25 @@ flowchart LR
     ST --> HOOK --> DO --> PH
 
 %% 레이어/역할 기반 색상
-classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px;
-classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px;
-classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px;
-classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px;
-classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px;
-classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px;
-classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px;
-class C,D1,D2,DO,EV,HOOK,MQ,PH,R,S1,S2,SO layerClient;
-class ST layerClient;
-class M1,M2 layerApi;
-class L,O layerService;
+classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px
+classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px
+classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px
+classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px
+classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px
+classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px
+classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px
+class C,D1,D2,DO,EV,HOOK,MQ,PH,R,S1,S2,SO layerClient
+class ST layerClient
+class M1,M2 layerApi
+class L,O layerService
 
 %% 서브그래프 강조
-style Domain fill:#EFF6FF,stroke:#2563EB,stroke-width:1px,color:#0F172A;
-style AnalyticsApp fill:#F0FDF4,stroke:#16A34A,stroke-width:1px,color:#0F172A;
-style Sinks fill:#FFF7ED,stroke:#EA580C,stroke-width:1px,color:#0F172A;
-style Infra fill:#FEF2F2,stroke:#DC2626,stroke-width:1px,color:#0F172A;
+style Domain fill:#EFF6FF,stroke:#2563EB,stroke-width:1px,color:#0F172A
+style AnalyticsApp fill:#F0FDF4,stroke:#16A34A,stroke-width:1px,color:#0F172A
+style Sinks fill:#FFF7ED,stroke:#EA580C,stroke-width:1px,color:#0F172A
+style Infra fill:#FEF2F2,stroke:#DC2626,stroke-width:1px,color:#0F172A
 
-linkStyle default stroke:#64748B,stroke-width:1.1px;
+linkStyle default stroke:#64748B,stroke-width:1.1px
 ```
 
 ## **[2-4] 공개 계약(Interfaces / Types)**

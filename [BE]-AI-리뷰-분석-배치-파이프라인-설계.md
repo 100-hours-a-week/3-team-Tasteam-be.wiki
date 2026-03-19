@@ -72,20 +72,20 @@ flowchart LR
     J --> K[음식점 비교 분석 실행]
 
 %% 레이어/역할 기반 색상
-classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px;
-classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px;
-classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px;
-classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px;
-classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px;
-classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px;
-classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px;
-class A,I layerClient;
-class B,J layerApi;
-class C,D,K layerService;
-class E,F layerData;
-class G,H layerExternal;
+classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px
+classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px
+classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px
+classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px
+classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px
+classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px
+classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px
+class A,I layerClient
+class B,J layerApi
+class C,D,K layerService
+class E,F layerData
+class G,H layerExternal
 
-linkStyle default stroke:#64748B,stroke-width:1.1px;
+linkStyle default stroke:#64748B,stroke-width:1.1px
 ```
 ---
 
@@ -115,7 +115,7 @@ VECTOR_DAILY는 데이터 동기화 계층이다.
 
 ```mermaid
 flowchart LR
-    A[24시간 스케줄러] --> B[BatchExecution(VECTOR_DAILY) 생성]
+    A[24시간 스케줄러] --> B["BatchExecution(VECTOR_DAILY) 생성"]
     B --> C[VECTOR_UPLOAD_JOB 생성]
     C --> D[벡터 업로드 실행]
     D --> E{업로드 성공?}
@@ -126,18 +126,18 @@ flowchart LR
     H --> I[ANALYSIS_DAILY 트리거]
 
 %% 레이어/역할 기반 색상
-classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px;
-classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px;
-classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px;
-classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px;
-classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px;
-classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px;
-classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px;
-class A,F,G layerClient;
-class B,C,D,H,I layerService;
-class E layerDecision;
+classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px
+classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px
+classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px
+classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px
+classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px
+classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px
+classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px
+class A,F,G layerClient
+class B,C,D,H,I layerService
+class E layerDecision
 
-linkStyle default stroke:#64748B,stroke-width:1.1px;
+linkStyle default stroke:#64748B,stroke-width:1.1px
 ```
 
 ### 설계 원칙
@@ -155,7 +155,7 @@ ANALYSIS_DAILY는 VECTOR_DAILY의 성공 결과를 기반으로 생성된다.
 ```mermaid
 flowchart LR
     A[VECTOR_DAILY 완료] --> B[성공 restaurant 목록 수집]
-    B --> C[BatchExecution(ANALYSIS_DAILY) 생성]
+    B --> C["BatchExecution(ANALYSIS_DAILY) 생성"]
     C --> D[REVIEW_SENTIMENT_JOB 생성]
     C --> E[REVIEW_SUMMARY_JOB 생성]
     D --> F[감정 분석 실행]
@@ -164,19 +164,19 @@ flowchart LR
     G --> H
 
 %% 레이어/역할 기반 색상
-classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px;
-classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px;
-classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px;
-classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px;
-classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px;
-classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px;
-classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px;
-class A layerClient;
-class B layerApi;
-class C,D,E,H layerService;
-class F,G layerData;
+classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px
+classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px
+classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px
+classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px
+classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px
+classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px
+classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px
+class A layerClient
+class B layerApi
+class C,D,E,H layerService
+class F,G layerData
 
-linkStyle default stroke:#64748B,stroke-width:1.1px;
+linkStyle default stroke:#64748B,stroke-width:1.1px
 ```
 
 ### 생성 기준
@@ -201,9 +201,9 @@ linkStyle default stroke:#64748B,stroke-width:1.1px;
 
 비교 분석은 모든 활성 음식점에 대해 수행된다.
 
-```mermaid id="u5h1el"
+```mermaid
 flowchart TD
-    A[1주일 스케줄러] --> B[BatchExecution(COMPARISON_WEEKLY) 생성]
+    A[1주일 스케줄러] --> B["BatchExecution(COMPARISON_WEEKLY) 생성"]
     B --> C[음식점 목록 조회]
     C --> D[비교 대상 쌍 생성]
     D --> E[RESTAURANT_COMPARISON_JOB 생성]
@@ -405,19 +405,19 @@ flowchart LR
     D -- Yes --> F[결과 저장]
 
 %% 레이어/역할 기반 색상
-classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px;
-classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px;
-classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px;
-classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px;
-classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px;
-classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px;
-classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px;
-class A,E,F layerClient;
-class B layerApi;
-class C layerService;
-class D layerDecision;
+classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px
+classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px
+classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px
+classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px
+classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px
+classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px
+classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px
+class A,E,F layerClient
+class B layerApi
+class C layerService
+class D layerDecision
 
-linkStyle default stroke:#64748B,stroke-width:1.1px;
+linkStyle default stroke:#64748B,stroke-width:1.1px
 ```
 
 비교 분석은 epoch 무효화 대상이 아님.

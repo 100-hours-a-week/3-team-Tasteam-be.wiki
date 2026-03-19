@@ -90,19 +90,19 @@ flowchart LR
   MEMBER_API --> CACHE["Redis"]
 
 %% 레이어/역할 기반 색상
-classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px;
-classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px;
-classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px;
-classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px;
-classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px;
-classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px;
-classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px;
-class CLIENT layerClient;
-class AUTH,MEMBER_API layerApi;
-class CACHE,DB layerData;
-class GROUP,IMG,REST,REVIEW layerExternal;
+classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px
+classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px
+classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px
+classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px
+classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px
+classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px
+classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px
+class CLIENT layerClient
+class AUTH,MEMBER_API layerApi
+class CACHE,DB layerData
+class GROUP,IMG,REST,REVIEW layerExternal
 
-linkStyle default stroke:#64748B,stroke-width:1.1px;
+linkStyle default stroke:#64748B,stroke-width:1.1px
 ```
 
 <br>

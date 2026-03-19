@@ -216,18 +216,18 @@ flowchart LR
     C -->|초기 비용| ConsC[설계 변경 필요]
 
 %% 레이어/역할 기반 색상
-classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px;
-classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px;
-classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px;
-classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px;
-classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px;
-classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px;
-classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px;
-class A,B layerClient;
-class C layerData;
-class ConsA,ConsB,ConsC,ProsA,ProsB,ProsC layerExternal;
+classDef layerClient fill:#E3F2FD,stroke:#1D4ED8,color:#0F172A,stroke-width:1.2px
+classDef layerApi fill:#ECFDF3,stroke:#16A34A,color:#0F172A,stroke-width:1.2px
+classDef layerService fill:#FFF7ED,stroke:#EA580C,color:#0F172A,stroke-width:1.2px
+classDef layerData fill:#FEF2F2,stroke:#DC2626,color:#0F172A,stroke-width:1.2px
+classDef layerExternal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.2px
+classDef layerDecision fill:#FFF1F2,stroke:#E11D48,color:#0F172A,stroke-width:1.2px
+classDef layerCore fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:1.2px
+class A,B layerClient
+class C layerData
+class ConsA,ConsB,ConsC,ProsA,ProsB,ProsC layerExternal
 
-linkStyle default stroke:#64748B,stroke-width:1.1px;
+linkStyle default stroke:#64748B,stroke-width:1.1px
 ```
 
 대안 X는 단기 비용 최소화에 유리하지만 구조적 한계가 명확하며, 대안 A는 전환 비용은 낮으나 파일 관리 책임이 도메인에 남는다. 대안 B는 초기 비용을 감수하는 대신, 파일 관리와 업로드 방식 변경에 대한 구조적 유연성을 확보할 수 있다.
