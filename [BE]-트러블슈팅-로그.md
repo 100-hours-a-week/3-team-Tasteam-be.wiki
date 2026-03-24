@@ -15,6 +15,16 @@
 
 ## 트러블슈팅 문서 목록
 
+### 알림 `uq_notification_event_id` 중복 키 위반 [링크]([Troubleshooting]-알림-uq_notification_event_id-중복키-위반)
+- 아웃박스 스캐너 Redis 락 TTL 만료로 같은 event_id가 재발행되어 notification 테이블 unique constraint 위반이 반복 발생하는 원인 분석 및 대안 정리
+- 책임자: Devon.woo(@ImGdevel)
+- 작성일: 2026.03.20
+
+### PWA 서비스워커 배포 캐시 갱신 실패 트러블슈팅 [링크]([Troubleshooting]-PWA-서비스워커-배포-캐시-갱신-실패-트러블슈팅)
+- 배포 이후 SW 캐시가 갱신되지 않아 기존 설치 브라우저에서 이전 버전이 노출되는 이슈와 CI syntax/type 에러를 함께 정리한 트러블슈팅 로그
+- 책임자: Devon.woo(@ImGdevel)
+- 작성일: 2026.03.21
+
 ### findHotRestaurants 병목 분석 및 쿼리 최적화 [링크]([Troubleshooting]-findHotRestaurants-병목-분석-및-쿼리-최적화)
 - 메인 HOT 섹션 캐시 미스 시 `findHotRestaurants` 쿼리 병목을 nearby CTE 방식으로 줄인 과정 정리
 - 책임자: Devon.woo(@ImGdevel)
@@ -303,6 +313,7 @@
 
 | 버전 | 일자 | 작성자 | 변경 내역 | 비고 |
 |---|---|---|---|---|
+| v1.16 | 2026.03.20 | Devon.woo - BE | 알림 uq_notification_event_id 중복 키 위반 트러블슈팅 문서 추가 | - |
 | v1.15 | 2026.03.19 | Devon.woo - BE | 어드민 SPA ES 모듈 격리 트러블슈팅 문서를 로컬 위키로 이관하고 링크를 전환 | - |
 | v1.14 | 2026.03.19 | Devon.woo - BE | AP-012-01 findHotRestaurants 병목 분석 및 쿼리 최적화 문서 추가 | - |
 | v1.13 | 2026.03.16 | Devon.woo - BE | 로그 인덱스에 누락돼 있던 기존 BE 트러블슈팅 4건 링크 보강 | - |
