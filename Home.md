@@ -3,10 +3,6 @@
 ### [🍽️ Tasteam 서비스 바로가기](https://tasteam.kr)
 #### [ -> Tasteam Wiki Home](https://github.com/100-hours-a-week/3-team-tasteam-wiki/wiki)
 #### [ -> Backend Repository](https://github.com/100-hours-a-week/3-team-tasteam-be)
-#### [ -> Backend Workspace](Backend-Workspace)
-#### [ -> 문서 이관 현황](문서-이관-현황)
-#### [ -> 검색 섹션 허브](검색-섹션-허브)
-#### [ -> 멀티 모듈 섹션 허브](멀티-모듈-섹션-허브)
 
 <br />
 
