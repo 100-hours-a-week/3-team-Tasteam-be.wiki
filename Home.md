@@ -4,6 +4,9 @@
 #### [ -> Tasteam Wiki Home](https://github.com/100-hours-a-week/3-team-tasteam-wiki/wiki)
 #### [ -> Backend Repository](https://github.com/100-hours-a-week/3-team-tasteam-be)
 
+
+![e72dbfc338ae3ec526611af0b5e03403abd5c5d5c2ef162542e789804ed2f34b](https://github.com/user-attachments/assets/bba907f7-0ccb-47de-97a2-72a176ac660b)
+
 <br />
 
 ## 목차
